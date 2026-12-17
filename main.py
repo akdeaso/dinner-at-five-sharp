@@ -64,6 +64,11 @@ def validate(text):
     if "  " in text:
         problems.append("entry must not contain double spaces")
 
+    # A resignation memo ends as a complete sentence; a missing final
+    # period would read as a draft the cat never signed off.
+    if text and text[-1] not in ".!?":
+        problems.append("entry must end with sentence punctuation")
+
     return problems
 
 
